@@ -2,6 +2,8 @@
 
 Secure registration and login flow with **bcrypt** password hashing and **JWT** (JSON Web Tokens) stored in **httpOnly cookies**, plus middleware to protect any backend route.
 
+🔗 **Live Demo:** [https://user-auth-jwt-ten.vercel.app/](https://user-auth-jwt-ten.vercel.app/)
+
 ## Features
 - ✅ `/api/auth/register` and `/api/auth/login` endpoints
 - 🔒 Passwords hashed with **bcryptjs** (10 salt rounds) before ever touching storage — plaintext passwords are never saved
