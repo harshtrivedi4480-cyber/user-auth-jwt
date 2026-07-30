@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Auth & JWT Demo</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app">
+    <header class="app-header">
+      <h1>🔐 User Authentication & JWT</h1>
+      <p class="subtitle">bcrypt password hashing · JWT in httpOnly cookies · protected routes</p>
+    </header>
+
+    <!-- Logged-out view -->
+    <div id="authViews" class="auth-grid">
+      <section class="card">
+        <h2>Register</h2>
+        <form id="registerForm">
+          <input type="text" id="regName" placeholder="Full name" required />
+          <input type="email" id="regEmail" placeholder="Email" required />
+          <input type="password" id="regPassword" placeholder="Password (min 6 chars)" required minlength="6" />
+          <button type="submit" class="btn btn-primary">Create Account</button>
+        </form>
+        <p class="msg" id="registerMsg"></p>
+      </section>
+
+      <section class="card">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <input type="email" id="loginEmail" placeholder="Email" required />
+          <input type="password" id="loginPassword" placeholder="Password" required />
+          <button type="submit" class="btn btn-primary">Log In</button>
+        </form>
+        <p class="msg" id="loginMsg"></p>
+      </section>
+    </div>
+
+    <!-- Logged-in view -->
+    <section id="dashboardView" class="card dashboard-card" style="display:none;">
+      <div class="dashboard-header">
+        <h2>Welcome, <span id="userName"></span> 👋</h2>
+        <button id="logoutBtn" class="btn btn-ghost">Log Out</button>
+      </div>
+      <p class="user-email" id="userEmail"></p>
+
+      <div class="protected-box">
+        <h3>🔒 Protected Data</h3>
+        <p id="protectedData">Loading...</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Node.js + Express · bcryptjs · jsonwebtoken · httpOnly cookies</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
